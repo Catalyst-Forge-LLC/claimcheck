@@ -4,15 +4,70 @@ description: "ClaimCheck gives your AI agent seven questions to ask of a post or
 order: 0
 ---
 
-<section class="value-hero" aria-label="ClaimCheck overview">
-<div class="value-intro"><div class="value-headline">
-<p class="value-kind">Review skill for your AI agent</p>
-<h1>Find what a claim leaves out.</h1></div>
-<div class="value-pitch"><p class="value-lede">ClaimCheck gives your AI agent seven questions to ask of a post or short argument that rests on numbers: what the number measures, what it is compared with, where its boundary sits, and four more. You get a report that quotes the claim, shows which questions it answers and which it skips, and names the primary source to check next.</p>
-<div class="cta-row"><a class="cta cta-primary" href="/docs/install">Install ClaimCheck</a><a class="cta cta-secondary" href="#one-example-illustrative">See the water example</a></div>
-<p class="value-limit">You receive a Markdown report. The source stays unchanged. The report does not rule the claim true or false. Anything your agent could not check is flagged unverified, not filled in.</p></div>
+<section class="stage" aria-label="ClaimCheck overview">
+<div class="top">
+<h1>Find what a claim leaves out.</h1>
+<div class="pitch">
+<p>Give your AI agent seven questions to ask of a post that rests on numbers. The report quotes the claim, shows what it skips, and names the source to check next.</p>
+<a class="cta" href="/docs/install">Install ClaimCheck</a>
 </div>
-<figure class="value-proof worked-example" id="one-example-illustrative" tabindex="-1">
+</div>
+<div class="bar" aria-hidden="true"></div>
+<div class="tags" role="group" aria-label="Seven questions">
+<button type="button" data-question="1" aria-pressed="true"><img src="/art/tag-1.webp" alt="" width="340" height="412"><span>How it works</span></button>
+<button type="button" data-question="2" aria-pressed="false"><img src="/art/tag-2.webp" alt="" width="340" height="412"><span>How much, against what</span></button>
+<button type="button" data-question="3" aria-pressed="false"><img src="/art/tag-3.webp" alt="" width="340" height="412"><span>Where it applies</span></button>
+<button type="button" data-question="4" aria-pressed="false"><img src="/art/tag-4.webp" alt="" width="340" height="412"><span>What replaces it</span></button>
+<button type="button" data-question="5" aria-pressed="false"><img src="/art/tag-5.webp" alt="" width="340" height="412"><span>What it produces</span></button>
+<button type="button" data-question="6" aria-pressed="false"><img src="/art/tag-6.webp" alt="" width="340" height="412"><span>How current it is</span></button>
+<button type="button" data-question="7" aria-pressed="false"><img src="/art/tag-7.webp" alt="" width="340" height="412"><span>Who says so</span></button>
+</div>
+<div class="slip">
+<blockquote>“<mark data-question="7">I saw it in a graphic going around</mark>: <mark data-question="6">a whole bottle for every conversation</mark>.” “These AI data centers are wasting <mark data-question="2">billions of gallons of water a year</mark> — <mark data-question="1" class="on">water that is gone forever, boiled off</mark> so a machine can write someone’s homework or a bad poem.” “<mark data-question="3">Out where I live the reservoir is low</mark>, and a new data center just went in.” “If these companies actually cared, <mark data-question="4">they would stop using water altogether</mark>.” “<mark data-question="5">Nothing useful comes out of those buildings</mark>.”</blockquote>
+<div class="findings">
+<div aria-live="polite">
+<div data-question="1">
+<h2>Mechanistic literacy</h2>
+<p class="fail">Clear failure</p>
+<p>Evaporative cooling does not boil or destroy water. The vapor re-enters the water cycle, usually somewhere else. That counts as use of the local supply.</p>
+</div>
+<div data-question="2" hidden>
+<h2>Quantitative and comparative literacy</h2>
+<p class="fail">Clear failure</p>
+<p>No comparison is given. U.S. data centers directly used about 17.4 billion gallons in 2023: roughly 0.06% of what crop irrigation uses, or 3.2% of golf-course water.</p>
+</div>
+<div data-question="3" hidden>
+<h2>Scale and boundary literacy</h2>
+<p class="partial">Partial</p>
+<p>This is the strongest line. A strained local supply is the right place to look. Next, check the facility’s water permit, its cooling design, and the reservoir’s drought data.</p>
+</div>
+<div data-question="4" hidden>
+<h2>Trade-off and substitution literacy</h2>
+<p class="partial">Partial</p>
+<p>Waterless cooling exists, but it uses more electricity, and generating electricity uses water too. The post never names that cost.</p>
+</div>
+<div data-question="5" hidden>
+<h2>Output and value accounting</h2>
+<p class="fail">Clear failure</p>
+<p>The same facilities run search, email, payments, and hospital records. “Nothing useful” counts all of that as zero.</p>
+</div>
+<div data-question="6" hidden>
+<h2>Recency and updating literacy</h2>
+<p class="fail">Clear failure</p>
+<p>This traces to an early estimate for GPT-3-era models: about 500 mL for every 10 to 50 responses. The post gives no date and rounds it up.</p>
+</div>
+<div data-question="7" hidden>
+<h2>Source and evidentiary literacy</h2>
+<p class="fail">Clear failure</p>
+<p>The only evidence is a graphic of unknown origin. A national report covers this exact question: LBNL 2024, Section 5.</p>
+</div>
+</div>
+<small>Summary: 5 clear failures · 2 partial. Lines from an illustrative post, with findings shortened from <a href="/samples/data-center-water.claimcheck.md">the sample report</a>. The report does not rule the claim true or false.</small>
+</div>
+</div>
+</section>
+
+<figure class="worked-example" id="one-example-illustrative" tabindex="-1">
 <figcaption>From a viral claim to the questions that settle it</figcaption>
 <p class="example-context">A common sentiment about AI and water, and the kind of assertion that merits a more careful check.</p>
 <section class="example-step" aria-labelledby="example-before">
@@ -33,7 +88,6 @@ order: 0
 <p class="value-note">Sample report on an illustrative source, written as the reference answer. It is not a recorded run. In five recorded runs on this claim the skill matched it on six of seven dimensions and gave recency partial: see <a href="/docs/agreement">recorded runs</a>. Every figure is dated and sourced in the full report.</p>
 <a class="example-download" href="/samples/data-center-water.claimcheck.md">Read the complete sample report →</a>
 </figure>
-</section>
 
 ## The opposite claim fails too (illustrative)
 
@@ -207,3 +261,5 @@ A loud post with sound numbers [passes ClaimCheck](/samples/loud-but-literate.cl
 ClaimCheck reviews what a claim knows: its literacy on seven dimensions. It does not rule a claim true or false, and it does not rewrite it.
 
 Built by [Catalyst Forge LLC](https://www.catalystforge.com). MIT.
+
+<script src="/tags.js" defer></script>
