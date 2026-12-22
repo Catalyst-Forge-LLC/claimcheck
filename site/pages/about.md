@@ -22,4 +22,4 @@ ClaimCheck sits on the shelf with [Smell Check](https://smellcheck.dev) (how a t
 | Site | claimcheck.dev |
 | GitHub | [Catalyst-Forge-LLC/claimcheck](https://github.com/Catalyst-Forge-LLC/claimcheck) |
 
-Maintained by [Catalyst Forge LLC](https://www.catalystforge.com). MIT licensed.
+Maintained by [Catalyst Forge LLC](https://catalystforge.com/tools/). MIT licensed.

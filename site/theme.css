@@ -186,6 +186,47 @@ main.wrap > .home-with-rail:has(.stage) { display: block !important; }
 .prose .comparison-scroll { overflow-x: auto; }
 @media (max-width: 48rem) { .prose > table { display: block; overflow-x: auto; } }
 
+/* Demo controls. A picker chooses the example and a switch changes its state. Both sit on the
+ * demo they control, and neither is shaped like the main button. */
+.stage .demo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.stage .picker { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 1.0625rem; font-weight: 600; }
+.stage .picker select {
+	min-height: 48px; max-width: 100%; padding: 0 2.5rem 0 0.9rem; border: 2px solid currentColor; border-radius: var(--cta-radius, 6px);
+	background: transparent linear-gradient(45deg, transparent 50%, currentColor 50% 60%, transparent 60%) no-repeat right 1.25rem center / 0.5rem 0.4rem;
+	background-image: linear-gradient(45deg, transparent 50%, currentColor 0), linear-gradient(-45deg, transparent 50%, currentColor 0);
+	background-position: right 1.4rem top 53%, right 1rem top 53%; background-size: 0.42rem 0.42rem; background-repeat: no-repeat;
+	color: inherit; font: inherit; cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+.stage .picker option { background: #fff; color: #111; }
+.stage .switch { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: calc(var(--cta-radius, 6px) + 4px); background: var(--switch, rgba(0, 0, 0, 0.24)); }
+.stage .switch button { min-height: 44px; padding: 0.3rem 1.1rem; border: 0; border-radius: var(--cta-radius, 6px); background: transparent; color: var(--switch-ink, inherit); font-size: 1.0625rem; font-weight: 600; line-height: 1.15; }
+.stage .switch button[aria-pressed='true'] { background: var(--switch-on, #fff); color: var(--switch-on-ink, #111); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+
+/* xFacts labels keep the width of a label. */
+.home-with-rail:has(.stage) > .xfacts-rail { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 24rem)) !important; }
+
+/* Phones: one row of navigation, tables that keep readable columns, labels you swipe through. */
+@media (max-width: 40rem) {
+	.site-header .wrap { padding-block: 0.8rem 0.5rem; }
+	.site-nav { gap: 0 1.1rem; font-size: 1rem; }
+	.site-nav .nav-github .nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	.site-nav .nav-github { min-width: 32px; justify-content: flex-start; }
+	.site-footer .wrap, .site-footer .footer-end { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+	.site-footer :is(.footer-links, .footer-collections) { flex-wrap: wrap; gap: 0 1.25rem; justify-content: flex-start; }
+	.stage .demo-bar { align-items: stretch; }
+	.stage .demo-bar > * { flex: 1 1 100%; }
+	.stage .picker select { flex: 1; min-width: 0; }
+	.stage .switch { width: 100%; }
+	.prose pre, .prose pre code { font-size: 0.9375rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+	.prose pre { padding: 1rem; tab-size: 2; }
+	.prose :is(th, td) { padding-right: 1rem; }
+	.prose table:has(tr > :nth-child(4)) { display: block; overflow-x: auto; }
+	.prose table:has(tr > :nth-child(4)) :is(th, td) { min-width: 8.5rem; }
+	.prose table:has(tr > :nth-child(4)) :is(th, td):first-child { min-width: 7rem; }
+	.home-with-rail:has(.stage) > .xfacts-rail:has(> :nth-child(2)) { display: flex !important; flex-flow: row nowrap !important; gap: 0.9rem; width: 100% !important; padding: 0 var(--gutter) 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: var(--gutter); }
+	.home-with-rail:has(.stage) > .xfacts-rail:has(> :nth-child(2)) > * { flex: 0 0 min(19rem, 84vw); scroll-snap-align: start; }
+}
+
 /* ---- This site only ---- */
 .site-header, .site-footer, .prose > .stage, .static-page:not(.home-page) > .page-header, .post-header, main.wrap > .hero:has(.hero-lede) { background: #10523a url('/art/felt.webp'); }
 .stage { display: flex; flex-direction: column; min-height: 63.75rem; overflow: hidden; }
@@ -193,6 +234,7 @@ main.wrap > .home-with-rail:has(.stage) { display: block !important; }
 .stage .top { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 4.5rem; padding: 0.875rem var(--gutter) 2.1rem; }
 .stage h1 { flex: 1.9 1 26rem; font-size: clamp(3.375rem, 7.4vw, 6.7rem); font-weight: 700; line-height: 0.88; letter-spacing: -0.035em; text-wrap: balance; }
 .stage .pitch { flex: 1 1 22rem; display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; font-size: 1.1875rem; line-height: 1.5; }
+.stage .demo-bar { padding: 0 var(--gutter) 1.4rem; }
 .stage .bar { position: relative; height: 16px; background: linear-gradient(#fbe6a6, #c08a2c 45%, #7a4f10); box-shadow: 0 8px 10px rgba(0, 20, 10, 0.5); }
 .stage .tags { position: relative; display: flex; justify-content: space-between; gap: 6px; margin-top: -25px; padding: 16px var(--gutter) 26px; }
 .stage .tags button { flex: 1 0 0; min-width: 162px; display: flex; flex-direction: column; align-items: center; padding: 0 4px 10px; border: 0; background: none; color: inherit; font-size: 1.0625rem; font-weight: 600; line-height: 1.25; }
@@ -201,6 +243,7 @@ main.wrap > .home-with-rail:has(.stage) { display: block !important; }
 .stage .tags [aria-pressed='true'] img, .stage .tags [aria-pressed='true']:hover img { transform: rotate(27deg) scale(1.08); filter: brightness(1.12) drop-shadow(4px 14px 9px rgba(0, 16, 8, 0.6)); }
 .stage .tags span { margin-top: 24px; }
 .stage .tags [aria-pressed='true'] span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.stage .said { display: none; }
 .stage .slip { flex: 1; display: flex; flex-wrap: wrap; margin: 0 var(--gutter); background: #fdfefb; color: #13261c; box-shadow: 0 -2px 26px rgba(0, 22, 12, 0.5); }
 .stage .slip blockquote { flex: 1.25 1 26rem; min-width: 0; margin: 0; padding: 1.75rem clamp(20px, 3vw, 42px) 1.9rem; border: 0; color: inherit; font-family: var(--font-display); font-size: clamp(1.3rem, 1.88vw, 1.7rem); line-height: 1.38; }
 .stage mark { padding: 2px 0; background: transparent; color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
@@ -211,8 +254,23 @@ main.wrap > .home-with-rail:has(.stage) { display: block !important; }
 .stage .findings .partial { color: #8a5a00; }
 .stage .findings small { display: block; font-size: 1rem; line-height: 1.45; color: #44584d; }
 @media (max-width: 74.99rem) { .prose > .stage { background-image: linear-gradient(rgba(0, 20, 12, 0), rgba(0, 20, 12, 0.3)), url('/art/felt.webp'); } }
-@media (max-width: 77rem) { .stage .tags { overflow-x: auto; } }
-@media (max-width: 62rem) { .stage { min-height: 0; } .stage .findings { border-left: 0; border-top: 3px dashed #9db8a8; } }
+@media (min-width: 62.01rem) and (max-width: 77rem) { .stage .tags { padding-inline: 16px; } .stage .tags button { min-width: 0; } .stage .tags img { width: 120px; left: 16px; } }
+@media (max-width: 62rem) { .stage { min-height: 0; } .stage .findings { border-left: 0; }
+	/* All seven tags stay on screen, and the answer comes straight after them. */
+	.stage .tags { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 2px; margin-top: -15px; padding: 8px calc(var(--gutter) - 10px) 14px; }
+	.stage .tags button { min-width: 0; padding: 0 2px 6px; font-size: 0.9375rem; line-height: 1.15; }
+	.stage .tags img { width: 72px; left: 11px; }
+	.stage .tags button:nth-child(n + 5) { grid-row: 2; }
+	.stage .tags span { margin-top: 10px; }
+	.stage .tags [aria-pressed='true'] span { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+	.stage .slip { flex-direction: column-reverse; }
+	.stage .slip blockquote { flex: none; border-top: 3px dashed #9db8a8; font-size: 1.2rem; }
+	.stage .slip blockquote::before { content: 'The whole post'; display: block; margin-bottom: 0.5rem; font: 600 1rem/1.4 var(--font-body); color: #44584d; }
+	.stage .findings { flex: none; gap: 1.1rem; padding-top: 1.25rem; font-size: 1.1875rem; }
+	.stage .findings h2 { font-size: 1.6rem; }
+	.stage .said { display: inline; padding: 2px 0; background: #ffd970; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.4; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+	.stage .said + h2 { margin-top: 0.9rem; }
+}
 .prose .example-download { grid-column: 1 / -1; }
 
 /* Wide screens: the header sits on the opening scene, so its material runs to the top edge. */

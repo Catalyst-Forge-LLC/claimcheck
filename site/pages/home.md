@@ -4,13 +4,17 @@ description: "ClaimCheck gives your AI agent seven questions to ask of a post or
 order: 0
 ---
 
-<section class="stage" aria-label="ClaimCheck overview">
+<section class="stage" data-demo="case=school" aria-label="ClaimCheck overview">
 <div class="top">
 <h1>Find what a claim leaves out.</h1>
 <div class="pitch">
 <p>Give your AI agent seven questions to ask of a post that rests on numbers. The report quotes the claim, shows what it skips, and names the source to check next.</p>
 <a class="cta" href="/docs/install">Install ClaimCheck</a>
 </div>
+</div>
+<div class="demo-bar">
+<label class="picker">Claim about <select data-pick="case"><option value="school">A school phone ban</option><option value="sleep">A sleep powder</option><option value="water">AI and water</option></select></label>
+<p>Then pick a tag to ask its question.</p>
 </div>
 <div class="bar" aria-hidden="true"></div>
 <div class="tags" role="group" aria-label="Seven questions">
@@ -22,41 +26,148 @@ order: 0
 <button type="button" data-question="6" aria-pressed="false"><img src="/art/tag-6.webp" alt="" width="340" height="412"><span>How current it is</span></button>
 <button type="button" data-question="7" aria-pressed="false"><img src="/art/tag-7.webp" alt="" width="340" height="412"><span>Who says so</span></button>
 </div>
-<div class="slip">
+<div class="slip" data-show="case=school">
+<blockquote>“<mark data-question="7">A cousin posted this</mark>: <mark data-question="2">reading scores doubled</mark> at Harbor Elementary <mark data-question="1" class="on">because of the phone ban</mark>.” “<mark data-question="3">Every school should do it</mark>.” “<mark data-question="4">It costs nothing</mark>.” “<mark data-question="5">Kids are finally learning again</mark>.” “<mark data-question="6">That’s what the pilot showed</mark>.”</blockquote>
+<div class="findings">
+<div aria-live="polite">
+<div data-question="1">
+<p class="said">“because of the phone ban”</p>
+<h2>Mechanistic literacy</h2>
+<p class="fail">Clear failure</p>
+<p>The post names a ban and a result, and skips everything between them. Ask what else changed that year: staff, tutoring, or the test itself.</p>
+</div>
+<div data-question="2" hidden>
+<p class="said">“reading scores doubled”</p>
+<h2>Quantitative and comparative literacy</h2>
+<p class="fail">Clear failure</p>
+<p>Doubled from what? Ten pupils becoming twenty is a different story from 40% becoming 80%. Ask for both numbers and the size of the group.</p>
+</div>
+<div data-question="3" hidden>
+<p class="said">“Every school should do it”</p>
+<h2>Scale and boundary literacy</h2>
+<p class="fail">Clear failure</p>
+<p>One school can’t speak for every school. Look for results from schools with other ages and sizes.</p>
+</div>
+<div data-question="4" hidden>
+<p class="said">“It costs nothing”</p>
+<h2>Trade-off and substitution literacy</h2>
+<p class="partial">Partial</p>
+<p>There may be no invoice, but staff time and reaching families are costs. The post never mentions them.</p>
+</div>
+<div data-question="5" hidden>
+<p class="said">“Kids are finally learning again”</p>
+<h2>Output and value accounting</h2>
+<p class="partial">Partial</p>
+<p>Reading scores are a real result. They aren’t all of learning, so name the result being claimed.</p>
+</div>
+<div data-question="6" hidden>
+<p class="said">“That’s what the pilot showed”</p>
+<h2>Recency and updating literacy</h2>
+<p class="fail">Clear failure</p>
+<p>There is no date. Find out which term the pilot covered and whether the gain lasted.</p>
+</div>
+<div data-question="7" hidden>
+<p class="said">“A cousin posted this”</p>
+<h2>Source and evidentiary literacy</h2>
+<p class="fail">Clear failure</p>
+<p>A shared post isn’t the report. Ask the district for the results it published.</p>
+</div>
+</div>
+<small>Summary: 5 clear failures · 2 partial. The school and the post are invented, and the findings are illustrative. ClaimCheck does not rule the claim true or false.</small>
+</div>
+</div>
+<div class="slip" data-show="case=sleep" hidden>
+<blockquote>“<mark data-question="7">A trainer I follow swears by it</mark>.” “This powder <mark data-question="1" class="on">resets your sleep hormones</mark>.” “<mark data-question="2">People fall asleep five times faster</mark>.” “<mark data-question="3">It works for everyone</mark>.” “<mark data-question="4">You can skip the doctor</mark>.” “<mark data-question="5">I just feel better</mark>.” “<mark data-question="6">A new study proves it</mark>.”</blockquote>
+<div class="findings">
+<div aria-live="polite">
+<div data-question="1">
+<p class="said">“resets your sleep hormones”</p>
+<h2>Mechanistic literacy</h2>
+<p class="fail">Clear failure</p>
+<p>Resets which hormones, and how? The post names no substance and no process, so there is nothing to check.</p>
+</div>
+<div data-question="2" hidden>
+<p class="said">“People fall asleep five times faster”</p>
+<h2>Quantitative and comparative literacy</h2>
+<p class="fail">Clear failure</p>
+<p>Five times faster than what? A ratio with no starting point can hide a very small number.</p>
+</div>
+<div data-question="3" hidden>
+<p class="said">“It works for everyone”</p>
+<h2>Scale and boundary literacy</h2>
+<p class="fail">Clear failure</p>
+<p>No group is named. Check who was studied, because age, health, and other medicines all matter.</p>
+</div>
+<div data-question="4" hidden>
+<p class="said">“You can skip the doctor”</p>
+<h2>Trade-off and substitution literacy</h2>
+<p class="fail">Clear failure</p>
+<p>The post trades medical advice for a powder and never says what is given up. Ask a pharmacist about interactions first.</p>
+</div>
+<div data-question="5" hidden>
+<p class="said">“I just feel better”</p>
+<h2>Output and value accounting</h2>
+<p class="partial">Partial</p>
+<p>Feeling better counts for something. Ask how it was measured, and against what.</p>
+</div>
+<div data-question="6" hidden>
+<p class="said">“A new study proves it”</p>
+<h2>Recency and updating literacy</h2>
+<p class="fail">Clear failure</p>
+<p>“New” has no date, title, or journal. Find the study before repeating the claim.</p>
+</div>
+<div data-question="7" hidden>
+<p class="said">“A trainer I follow swears by it”</p>
+<h2>Source and evidentiary literacy</h2>
+<p class="fail">Clear failure</p>
+<p>A trainer’s word is not evidence, and it may be paid for. Look for who funded the study.</p>
+</div>
+</div>
+<small>Summary: 6 clear failures · 1 partial. The product and the post are invented, and the findings are illustrative. ClaimCheck does not rule the claim true or false.</small>
+</div>
+</div>
+<div class="slip" data-show="case=water" hidden>
 <blockquote>“<mark data-question="7">I saw it in a graphic going around</mark>: <mark data-question="6">a whole bottle for every conversation</mark>.” “These AI data centers are wasting <mark data-question="2">billions of gallons of water a year</mark> — <mark data-question="1" class="on">water that is gone forever, boiled off</mark> so a machine can write someone’s homework or a bad poem.” “<mark data-question="3">Out where I live the reservoir is low</mark>, and a new data center just went in.” “If these companies actually cared, <mark data-question="4">they would stop using water altogether</mark>.” “<mark data-question="5">Nothing useful comes out of those buildings</mark>.”</blockquote>
 <div class="findings">
 <div aria-live="polite">
 <div data-question="1">
+<p class="said">“water that is gone forever, boiled off”</p>
 <h2>Mechanistic literacy</h2>
 <p class="fail">Clear failure</p>
 <p>Evaporative cooling does not boil or destroy water. The vapor re-enters the water cycle, usually somewhere else. That counts as use of the local supply.</p>
 </div>
 <div data-question="2" hidden>
+<p class="said">“billions of gallons of water a year”</p>
 <h2>Quantitative and comparative literacy</h2>
 <p class="fail">Clear failure</p>
 <p>No comparison is given. U.S. data centers directly used about 17.4 billion gallons in 2023: roughly 0.06% of what crop irrigation uses, or 3.2% of golf-course water.</p>
 </div>
 <div data-question="3" hidden>
+<p class="said">“Out where I live the reservoir is low”</p>
 <h2>Scale and boundary literacy</h2>
 <p class="partial">Partial</p>
 <p>This is the strongest line. A strained local supply is the right place to look. Next, check the facility’s water permit, its cooling design, and the reservoir’s drought data.</p>
 </div>
 <div data-question="4" hidden>
+<p class="said">“they would stop using water altogether”</p>
 <h2>Trade-off and substitution literacy</h2>
 <p class="partial">Partial</p>
 <p>Waterless cooling exists, but it uses more electricity, and generating electricity uses water too. The post never names that cost.</p>
 </div>
 <div data-question="5" hidden>
+<p class="said">“Nothing useful comes out of those buildings”</p>
 <h2>Output and value accounting</h2>
 <p class="fail">Clear failure</p>
 <p>The same facilities run search, email, payments, and hospital records. “Nothing useful” counts all of that as zero.</p>
 </div>
 <div data-question="6" hidden>
+<p class="said">“a whole bottle for every conversation”</p>
 <h2>Recency and updating literacy</h2>
 <p class="fail">Clear failure</p>
 <p>This traces to an early estimate for GPT-3-era models: about 500 mL for every 10 to 50 responses. The post gives no date and rounds it up.</p>
 </div>
 <div data-question="7" hidden>
+<p class="said">“I saw it in a graphic going around”</p>
 <h2>Source and evidentiary literacy</h2>
 <p class="fail">Clear failure</p>
 <p>The only evidence is a graphic of unknown origin. A national report covers this exact question: LBNL 2024, Section 5.</p>
@@ -260,6 +371,7 @@ A loud post with sound numbers [passes ClaimCheck](/samples/loud-but-literate.cl
 
 ClaimCheck reviews what a claim knows: its literacy on seven dimensions. It does not rule a claim true or false, and it does not rewrite it.
 
-Built by [Catalyst Forge LLC](https://www.catalystforge.com). MIT.
+Built by [Catalyst Forge LLC](https://catalystforge.com/tools/). MIT.
 
+<script src="/demo.js" defer></script>
 <script src="/tags.js" defer></script>
